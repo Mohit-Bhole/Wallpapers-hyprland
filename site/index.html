@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wallpapers · Hyprland</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="bg-a" class="bg"></div>
+    <div id="bg-b" class="bg"></div>
+    <div class="bg-scrim"></div>
+
+    <nav class="rail" aria-label="Main">
+      <div class="rail-logo"><md-icon>wallpaper</md-icon></div>
+      <div class="rail-group">
+        <md-icon-button id="btn-search" title="Search ( / )"><md-icon>search</md-icon></md-icon-button>
+        <md-icon-button id="btn-shuffle" title="Random wallpaper"><md-icon>shuffle</md-icon></md-icon-button>
+        <md-icon-button id="btn-sort" title="Sort"><md-icon id="sort-icon">schedule</md-icon></md-icon-button>
+      </div>
+      <div class="rail-group">
+        <md-icon-button id="btn-mode" title="Light / dark"><md-icon id="mode-icon">light_mode</md-icon></md-icon-button>
+        <md-icon-button id="btn-repo" title="Repository" hidden><md-icon>code</md-icon></md-icon-button>
+      </div>
+    </nav>
+
+    <div class="page">
+      <section class="launcher">
+        <label class="search-pill">
+          <md-icon>search</md-icon>
+          <input id="search" type="search" placeholder="Search wallpapers" autocomplete="off" />
+          <span id="count" class="count"></span>
+        </label>
+        <md-chip-set id="hue-chips" aria-label="Filter by color"></md-chip-set>
+      </section>
+
+      <main id="grid" class="grid"></main>
+      <p id="empty" class="empty" hidden>No wallpapers match.</p>
+    </div>
+
+    <div id="scrim" class="scrim"></div>
+
+    <aside id="panel" class="panel" aria-label="Wallpaper details" inert>
+      <header class="panel-head">
+        <md-icon-button id="p-prev" title="Previous ( ← )"><md-icon>chevron_left</md-icon></md-icon-button>
+        <md-icon-button id="p-next" title="Next ( → )"><md-icon>chevron_right</md-icon></md-icon-button>
+        <span class="spacer"></span>
+        <md-icon-button id="p-close" title="Close ( Esc )"><md-icon>close</md-icon></md-icon-button>
+      </header>
+      <div class="panel-body">
+        <img id="p-img" alt="" />
+        <div>
+          <h2 id="p-title"></h2>
+          <p id="p-file" class="file"></p>
+        </div>
+        <div id="p-tiles" class="tiles"></div>
+        <div class="swatches" aria-hidden="true">
+          <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+        </div>
+      </div>
+      <footer class="panel-actions">
+        <md-filled-button id="p-download"><md-icon slot="icon">download</md-icon>Download</md-filled-button>
+        <md-filled-tonal-button id="p-copy-c"><md-icon slot="icon">content_copy</md-icon>caelestia</md-filled-tonal-button>
+        <md-filled-tonal-button id="p-copy-h"><md-icon slot="icon">content_copy</md-icon>hyprpaper</md-filled-tonal-button>
+      </footer>
+    </aside>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
