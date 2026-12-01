@@ -42,7 +42,7 @@ Wallpapers-hyprland/
 ├── wallpapers/ all wallpapers, one flat folder
 ├── site/ gallery frontend (Vite, TypeScript, Material Web)
 ├── scripts/
-│ └── build-manifest.mjs generates thumbnails and metadata for every wallpaper
+│└── build-manifest.mjs generates thumbnails and metadata for every wallpaper
 └── .github/workflows/
 └── deploy.yml rebuilds and publishes the gallery on every push
 
@@ -54,9 +54,3 @@ Every push that touches `wallpapers/` starts a GitHub Actions build. It generate
 ## Credits
 
 Wallpapers were collected from various artists and wallpaper sites. All artwork remains the property of its respective creators. If you are a creator and want a piece removed, open an issue.
-EOF
-
-git checkout HEAD~1 -- LICENSE
-git add README.md LICENSE
-git commit -m "Rewrite README, restore LICENSE"
-git push
