@@ -1,56 +1,118 @@
-<h1 align="center">Wallpapers-hyprland</h1>
+# Wallpapers for Hyprland
 
-<p align="center">
-  A collection of high-resolution wallpapers for Hyprland, with a Material 3 gallery to browse them.
-</p>
+A curated collection of wallpapers for Linux desktops, with a searchable, Material 3-inspired web gallery.
 
-<p align="center">
-  <a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">
-    <img src="https://img.shields.io/badge/Open%20the%20gallery-mohit--bhole.github.io-6750A4?style=for-the-badge&logo=githubpages&logoColor=white" alt="Open the gallery">
-  </a>
-</p>
+\<p align="center">   \<a href="[https://mohit-bhole.github.io/Wallpapers-hyprland/](https://mohit-bhole.github.io/Wallpapers-hyprland/)">     \<img src="[https://img.shields.io/badge/Explore%20the%20gallery-Open-6750A4?style=for-the-badge&logo=githubpages&logoColor=white](https://img.shields.io/badge/Explore%20the%20gallery-Open-6750A4?style=for-the-badge\&logo=githubpages\&logoColor=white)" alt="Explore the wallpaper gallery">   \</a> \</p>
 
-<p align="center">
-  <b><a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">https://mohit-bhole.github.io/Wallpapers-hyprland/</a></b>
-</p>
+\<p align="center">
+&#x20; \<a href="[https://mohit-bhole.github.io/Wallpapers-hyprland/](https://mohit-bhole.github.io/Wallpapers-hyprland/)">Live gallery\</a>
+&#x20; ·
+&#x20; \<a href="[https://github.com/Mohit-Bhole/Wallpapers-hyprland/issues](https://github.com/Mohit-Bhole/Wallpapers-hyprland/issues)">Report an issue\</a>
+\</p>
 
-## Preview
+## Gallery Preview
 
-<p align="center">
-  <img src="wallpapers/frieren-beyond-3840x2160-15152.jpg" width="48%" alt="Wallpaper preview">
-  <img src="wallpapers/satoru-gojo-jujutsu-3840x2160-9295.jpg" width="48%" alt="Wallpaper preview">
-  <img src="wallpapers/mountain-landscape-3840x2160-24317.jpg" width="48%" alt="Wallpaper preview">
-  <img src="wallpapers/cozy-winterscape-3840x2160-21319.jpg" width="48%" alt="Wallpaper preview">
-  <img src="wallpapers/berserk-guts-colored-5k-3840x2160-13633.jpg" width="48%" alt="Wallpaper preview">
-  <img src="wallpapers/gargantua-black-3840x2160-9621.jpg" width="48%" alt="Wallpaper preview">
-</p>
+\<p align="center">   \<img src="wallpapers/frieren-beyond-3840x2160-15152.jpg" width="48%" alt="Frieren wallpaper">   \<img src="wallpapers/satoru-gojo-jujutsu-3840x2160-9295.jpg" width="48%" alt="Gojo wallpaper">   \<img src="wallpapers/mountain-landscape-3840x2160-24317.jpg" width="48%" alt="Mountain landscape wallpaper">   \<img src="wallpapers/cozy-winterscape-3840x2160-21319.jpg" width="48%" alt="Winter landscape wallpaper"> \</p>
 
-## The gallery
+## Features
 
-The website shows every wallpaper in this repository and updates itself when new ones are added.
+- **Wallpaper browsing** — responsive grid with lazy-loaded thumbnails.
+- **Search** — find wallpapers by their generated title.
+- **Color filtering** — filter by the dominant color extracted from each image.
+- **Sorting** — sort by newest, name, or file size.
+- **Dynamic Material color** — the selected wallpaper's dominant color drives the gallery theme and backdrop.
+- **Wallpaper details** — view resolution, file size, orientation, resolution tier, and date added.
+- **Quick actions** — download original images or copy commands for Caelestia and hyprpaper.
+- **Keyboard controls** — `/` focuses search, `←` and `→` navigate while the details panel is open, and `Esc` closes it.
+- **Light and dark modes**.
 
-- Material 3 dynamic color: the whole page is themed from the selected wallpaper's dominant color
-- Search by name, filter by color, sort by newest, name or file size
-- Shuffle, previous/next navigation, and keyboard shortcuts
-- Full-resolution download for every wallpaper
-- One-click copy of a `caelestia wallpaper -f` command or a hyprpaper line
-- Dark and light mode
+## Browse the Collection
 
-## Repository layout
+Explore the [live wallpaper gallery](https://mohit-bhole.github.io/Wallpapers-hyprland/) to browse and download wallpapers.
 
-Wallpapers-hyprland/
-├── wallpapers/ all wallpapers, one flat folder
-├── site/ gallery frontend (Vite, TypeScript, Material Web)
+The gallery's copy actions currently use `~/Pictures/Wallpapers` as the wallpaper directory. Move downloaded files there, or edit the copied command/configuration line to match your own wallpaper location.
+
+## Run Locally
+
+### Requirements
+
+- Node.js **20.11 or newer**
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/Mohit-Bhole/Wallpapers-hyprland.git
+cd Wallpapers-hyprland
+npm ci
+npm run dev
+```
+
+Vite prints the local development URL in the terminal.
+
+### Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+The build runs the wallpaper manifest generator before compiling the site.
+
+Generated thumbnails, full-size site assets, and metadata are written under `site/public/`. The production site is written to `site/dist/`.
+
+### Type Checking
+
+```bash
+npm run typecheck
+```
+
+## Add a Wallpaper
+
+1. Add the image directly to the `wallpapers/` directory. The directory is intentionally flat; nested folders are not scanned.
+2. Use a supported format: **JPG, JPEG, PNG, WebP, or AVIF**.
+3. Run the local build, or push the change to `main`.
+4. The manifest generator creates thumbnails and extracts metadata, including dimensions, file size, dominant color, hue, orientation, and resolution tier.
+
+On pushes to `main`, GitHub Actions builds and deploys the updated gallery to GitHub Pages. The workflow also supports manual runs from the Actions tab.
+
+## Project Structure
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── deploy.yml       # Build and deploy GitHub Pages
 ├── scripts/
-│└── build-manifest.mjs generates thumbnails and metadata for every wallpaper
-└── .github/workflows/
-└── deploy.yml rebuilds and publishes the gallery on every push
+│   └── build-manifest.mjs   # Generate thumbnails and wallpaper metadata
+├── site/
+│   ├── index.html           # Gallery markup
+│   ├── src/
+│   │   ├── gallery.ts       # Gallery interactions
+│   │   ├── main.ts          # Application entry point
+│   │   ├── theme.ts         # Dynamic color and display mode
+│   │   └── styles/
+│   │       └── main.css
+│   └── vite.config.ts
+├── wallpapers/              # Original wallpaper files
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── .gitignore
+└── README.md
+```
 
+## Tech Stack
 
-## How it works
+- **TypeScript** and [Vite](https://vite.dev/) — frontend development and bundling.
+- **Material Web** — interface components.
+- **Material Color Utilities** — dynamic color generation.
+- **Sharp** — image processing and thumbnail generation.
+- **GitHub Actions** — automated builds and deployment.
+- **GitHub Pages** — hosting the gallery.
 
-Every push that touches `wallpapers/` starts a GitHub Actions build. It generates a thumbnail, a dominant color and a size for each image, writes a manifest, builds the site, and publishes it to GitHub Pages. Adding a wallpaper to the folder is all it takes for it to appear in the gallery.
+## Credits and Image Rights
 
-## Credits
+The wallpapers are collected from various artists and wallpaper sources. The images remain the property of their respective creators. This repository does not claim ownership of the artwork.
 
-Wallpapers were collected from various artists and wallpaper sites. All artwork remains the property of its respective creators. If you are a creator and want a piece removed, open an issue.
+If you are the copyright holder of an image in this repository and would like it credited or removed, please [open an issue](https://github.com/Mohit-Bhole/Wallpapers-hyprland/issues).
