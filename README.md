@@ -52,7 +52,7 @@
 This repository is also my wallpaper backup. The `wallpapers/` folder holds every original file, so restoring on a new machine is one clone. The repo is several hundred MB.
 
 ```sh
-git clone https://github.com/Mohit-Bhole/Wallpapers-hyprland.git ~/Wallpapers-hyprland
+git clone https://github.com/Mohit-Bhole/wallpaper-collection.git ~/Wallpapers-hyprland
 ln -s ~/Wallpapers-hyprland/wallpapers ~/Pictures/Wallpapers
 ```
 
