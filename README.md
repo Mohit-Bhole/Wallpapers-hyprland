@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">
+  <a href="https://mohit-bhole.github.io/wallpaper-collection/">
     <img src="https://img.shields.io/badge/EXPLORE%20GALLERY-6750A4?style=for-the-badge&logo=githubpages&logoColor=white" alt="Explore the gallery">
   </a>
 </p>
@@ -35,7 +35,7 @@
 </table>
 
 <p align="center">
-  <b><a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">Browse the full collection in the gallery →</a></b>
+  <b><a href="https://mohit-bhole.github.io/wallpaper-collection/">Browse the full collection in the gallery →</a></b>
 </p>
 
 ## Features
@@ -52,8 +52,8 @@
 This repository is also my wallpaper backup. The `wallpapers/` folder holds every original file, so restoring on a new machine is one clone. The repo is several hundred MB.
 
 ```sh
-git clone https://github.com/Mohit-Bhole/wallpaper-collection.git ~/Wallpapers-hyprland
-ln -s ~/Wallpapers-hyprland/wallpapers ~/Pictures/Wallpapers
+git clone https://github.com/Mohit-Bhole/wallpaper-collection.git ~/wallpaper-collection
+ln -s ~/wallpaper-collection/wallpapers ~/Pictures/Wallpapers
 ```
 
 Remove or rename an existing `~/Pictures/Wallpapers` first. This is the folder Caelestia's wallpaper switcher reads by default. To set one directly:
@@ -76,7 +76,7 @@ Requires Node.js 20.11+ and npm.
 
 ```sh
 npm ci
-npm run dev        # http://localhost:5173/Wallpapers-hyprland/
+npm run dev        # http://localhost:5173/wallpaper-collection/
 ```
 
 ```sh
@@ -88,7 +88,7 @@ npm run typecheck  # TypeScript check
 ## Project structure
 
 ```text
-Wallpapers-hyprland/
+wallpaper-collection/
 ├── .github/workflows/
 │   └── deploy.yml            build and publish to GitHub Pages
 ├── scripts/
@@ -123,4 +123,4 @@ Wallpapers-hyprland/
 
 The source code is covered by the [LICENSE](LICENSE). It does not apply to the wallpapers.
 
-Wallpapers were collected from various artists and wallpaper sites. All artwork remains the property of its respective creators, and this repository does not claim ownership of any image. If you are a rights holder and want an image credited or removed, please [open an issue](https://github.com/Mohit-Bhole/Wallpapers-hyprland/issues).
+Wallpapers were collected from various artists and wallpaper sites. All artwork remains the property of its respective creators, and this repository does not claim ownership of any image. If you are a rights holder and want an image credited or removed, please [open an issue](https://github.com/Mohit-Bhole/wallpaper-collection/issues).
