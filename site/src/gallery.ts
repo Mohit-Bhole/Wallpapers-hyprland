@@ -266,7 +266,7 @@ export async function initGallery(): Promise<void> {
   if (location.hostname.endsWith(".github.io")) {
     const owner = location.hostname.split(".")[0];
     const repo = $("btn-repo");
-    repo.setAttribute("href", `https://github.com/${owner}/Wallpapers-hyprland`);
+    repo.setAttribute("href", `https://github.com/${owner}/wallpaper-collection`);
     repo.setAttribute("target", "_blank");
     repo.hidden = false;
   }
