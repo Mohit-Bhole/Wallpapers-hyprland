@@ -37,7 +37,8 @@ const SORTS: { key: Sort; label: string; icon: string }[] = [
 ];
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const fullUrl = (w: Wallpaper) => `${BASE}wallpapers/${encodeURIComponent(w.file)}`;
+const RAW = "https://raw.githubusercontent.com/Mohit-Bhole/wallpaper-collection/main/wallpapers/";
+const fullUrl = (w: Wallpaper) => `${RAW}${encodeURIComponent(w.file)}`;
 const thumbUrl = (w: Wallpaper) => `${BASE}thumbs/${w.thumb}`;
 const caelestiaCmd = (w: Wallpaper) => `caelestia wallpaper -f ${WALLPAPER_DIR}/${w.file}`;
 const hyprLine = (w: Wallpaper) => `wallpaper = ,${WALLPAPER_DIR}/${w.file}`;
@@ -277,12 +278,22 @@ export async function initGallery(): Promise<void> {
   $("p-next").addEventListener("click", () => step(1));
   $("p-copy-c").addEventListener("click", () => current && copy(caelestiaCmd(current), "caelestia command"));
   $("p-copy-h").addEventListener("click", () => current && copy(hyprLine(current), "hyprpaper line"));
-  $("p-download").addEventListener("click", () => {
+  // the download attribute is ignored for other domains, so fetch the file first
+  $("p-download").addEventListener("click", async () => {
     if (!current) return;
-    const a = document.createElement("a");
-    a.href = fullUrl(current);
-    a.download = current.file;
-    a.click();
+    const { file } = current;
+    const url = fullUrl(current);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(String(res.status));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(await res.blob());
+      a.download = file;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+    } catch {
+      window.open(url, "_blank");
+    }
   });
 
   document.addEventListener("keydown", (e) => {
