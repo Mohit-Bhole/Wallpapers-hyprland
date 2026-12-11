@@ -1,4 +1,4 @@
-<h1 align="center">Wallpapers for Hyprland</h1>
+<h1 align="center">Wallpapers Collection</h1>
 
 <p align="center">
   A curated collection of high-resolution wallpapers for Linux desktops,<br>
