@@ -2,14 +2,14 @@
 // Idempotent: thumbnails are keyed by content hash and skipped if they already exist.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "wallpapers");
 const PUBLIC = path.join(ROOT, "site", "public");
-const OUT_FULL = path.join(PUBLIC, "wallpapers");
+// originals are not copied into the site (Pages has a 1 GB limit); the gallery loads them from GitHub
 const OUT_THUMBS = path.join(PUBLIC, "thumbs");
 const MANIFEST = path.join(PUBLIC, "wallpapers.json");
 
@@ -86,10 +86,6 @@ async function processFile(file) {
 
   const { dominant } = await sharp(thumbPath).stats();
 
-  const dest = path.join(OUT_FULL, file);
-  const destStat = await stat(dest).catch(() => null);
-  if (!destStat || destStat.size !== st.size) await copyFile(abs, dest);
-
   return {
     name: file,
     title: titleFromFile(file),
@@ -109,7 +105,8 @@ async function processFile(file) {
 
 async function main() {
   await mkdir(SRC, { recursive: true });
-  await mkdir(OUT_FULL, { recursive: true });
+  // remove copies left by earlier builds
+  await rm(path.join(PUBLIC, "wallpapers"), { recursive: true, force: true });
   await mkdir(OUT_THUMBS, { recursive: true });
 
   const entries = await readdir(SRC, { withFileTypes: true });
@@ -140,9 +137,7 @@ async function main() {
     if (names.length > 1) console.warn(`duplicate content: ${names.join(", ")}`);
 
   // drop stale generated files (deleted/renamed wallpapers)
-  const keepFull = new Set(items.map((i) => i.file));
   const keepThumbs = new Set(items.map((i) => i.thumb));
-  for (const f of await readdir(OUT_FULL)) if (!keepFull.has(f)) await rm(path.join(OUT_FULL, f));
   for (const f of await readdir(OUT_THUMBS)) if (!keepThumbs.has(f)) await rm(path.join(OUT_THUMBS, f));
 
   items.sort((a, b) => b.added.localeCompare(a.added) || a.file.localeCompare(b.file));
